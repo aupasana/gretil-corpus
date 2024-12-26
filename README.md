@@ -1,93 +1,104 @@
 # gretil-corpus
 
+## Workflow followed so far
+
+* ~~Get the tags inventory, in order to replace the HTML tags.~~
+
+* ~~Update the files, so that to be valid XMl files.~~
+
+* ~~Update the files, so that to be valid TEI files.~~
+
+* Update the files, in order to remove all the invalid characters from the contents of the ```body``` elements.
+
+* Split the words (one has to find the proper philological way to store the version with splitted words along with the version with unsplitted words).
+
+* Generate excerpts of each file (the excerpt is used in the list with search results).
+
+* Generate text file with the contents of the ```body``` element, for each XML file.
+
+* Generate the full text index (maybe ask https://michaelmeyer.fr/ for a lexicon?).
+
+* Develop the user interface for searching.
+
+## Changes
+
+### For the validation according to XML specification
+
+* Fixed some duplicated ```@xml:id``` within the same document.
+
+* For the ```@xml:id``` attributes that were invalid NCNames, I did the following replacements:
+
+    * ```,``` with ```_comma_```;
+    * ```*``` with ```_asterisk_```;
+    * ```@``` with ```_at-sign_```;
+    * ```:``` with ```_colon_```;
+    * ```[``` with ```_left-square-bracket_```;
+    * ```]``` with ```_right-square-bracket_```;
+    * ```|``` with ```_pipeline_```;
+    * ```/``` with ```_forward-slash_```;
+    * ```(``` with ```_left-parenthesis_```;
+    * ```)``` with ```_right-parenthesis_```;
+    * space with nothing.
+
+### For the validation according to TEI specification
+
+* Replaced ```{http://www.tei-c.org/ns/1.0}NOTE``` tag with ```{http://www.tei-c.org/ns/1.0}note```.
+
+* Replaced ```{http://www.tei-c.org/ns/1.0}p``` tag with ```{http://www.tei-c.org/ns/1.0}lg```.
+
+* Added correct markers for divisions in file ```sa_viSNupurANa-crit.xml```.
+
+## Work to do, on the semantic level of texts
+
+* Further segmentation for the contents of ```lg``` elements that contain the delimiter ```|``` (see file ```sa_viSNupurANa-crit.xml```).
+
+* There are ```lg``` elements without ```@xml:id```.
+
+* Check ```@corresp```, to point to existing ID-s.
+
+* For some files, the word separator is the full stop, see ```mahān.mahī.astabhayad.```.
+
+* For some files, should the ```p``` element be kept?
+
+* For the file ```sa_bhartRhari-vAkyapadIya.xml```, some ```note``` elements are, in fact, ```head``` elements, but no division of text is set, and I think there have to be divisions.
+
+* The file ```sa_kiraNatantra1-6.xml``` is very poorly segmented.
 
 
-## Getting started
+## Work to do, generally speaking
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+* The XML files have to be valid.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+* The TEI files have to valid according to TEI schema.
 
-## Add your files
+## All characters in ```body``` elements
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+! " # $ % & ' ( ) * + , - . / 0 1 2 3 4 5 6 7 8 9 : ; < = > ? @ [ \ ] ^ _
+` a b c d e f g h i j k l m n o p q r s t u v w x y z { | } ~   § ° · ß
+à á â ã ä å æ ç è é ê ë í î ï ñ ó ô ö ù ú û ü ā ĉ ē ġ ī ō ś š ū ŭ ź ǣ ǧ
+ ̀ ́ ̃ ̄ ̆ ̇ ̍ ̐ ̣ ̥ ̱ ̲ α β γ δ ε ζ η θ ḍ ḥ ḫ ḵ ḷ ḹ ḻ ṁ ṃ ṅ ṇ ṉ ṛ ṝ ṟ ṣ ṭ ẖ ‍ – — ‘
+ ’ ‛ “ ” … → ∼ ⏑ ⏓ ⏕ ─ ⟨ ⟩  
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/claudius-teodorescu/gretil-corpus.git
-git branch -M main
-git push -uf origin main
-```
+## Resources
 
-## Integrate with your tools
+[SwiftLaTeX, a WYSIWYG Browser-based LaTeX Editor](https://swiftlatex.com/) - maybe this can help with generation in the browser of a LaTeX file from a TEI file.
 
-- [ ] [Set up project integrations](https://gitlab.com/claudius-teodorescu/gretil-corpus/-/settings/integrations)
+[MuPDF WASM](https://mupdf.readthedocs.io/en/latest/mupdf-wasm.html) - maybe this can help with generation in the browser of a PDF file from a TEI file.
 
-## Collaborate with your team
+[xml_schema_generator](https://docs.rs/xml_schema_generator/latest/xml_schema_generator/) - for generation of XML schema from XML files.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+[Convert HTML to PDF using JavaScript](https://www.codexworld.com/convert-html-to-pdf-using-javascript-jspdf/)
 
-## Test and Deploy
+[How To Convert HTML to PDF using JavaScript](https://stackoverflow.com/questions/74638117/how-to-convert-html-to-pdf-using-javascript)
 
-Use the built-in continuous integration in GitLab.
+[Sebastian Nehrdich via INDOLOGY, 2024.11.03]()
+For those of you who want to use the dharmamitra Sanskrit grammatical capabilities that Oliver Hellwig and I published recently there is now a simple python package that calls our API: https://pypi.org/project/dharmamitra-sanskrit-grammar/
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Please be aware that we might need to rate-limit the API so in case you have trouble to access or need more volume, feel free to reach out to me.
 
-***
+Also, for those of you who use emacs there is now a simple dharmamitra emacs extension that integrates translation and grammatical analysis capabilities into emacs: https://github.com/dharmamitra/dharmamitra-emacs
 
-# Editing this README
+If you want to learn more about how the grammar model works, our preprint (which is more or less identical with the submitted version of the paper) is available here: https://arxiv.org/abs/2409.13920
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
 
-## Suggestions for a good README
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.

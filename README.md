@@ -100,5 +100,7 @@ Also, for those of you who use emacs there is now a simple dharmamitra emacs ext
 
 If you want to learn more about how the grammar model works, our preprint (which is more or less identical with the submitted version of the paper) is available here: https://arxiv.org/abs/2409.13920
 
+[Transliteration library for Sanskrit and Pali, written in Rust - can be compiled to WebAssembly](https://docs.rs/vidyut-lipi/latest/vidyut_lipi/)
+
 
 

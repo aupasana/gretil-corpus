@@ -1,0 +1,22 @@
+variables:
+  GIT_SSL_NO_VERIFY: "true"
+  GIT_DEPTH: 1
+
+stages:
+- deploy
+
+pages:
+  image: ubuntu:latest
+  stage: deploy
+  script:
+  - apt-get update && apt-get -y install xsltproc wget
+  - mkdir -p public/indexes/text
+  - ./modules/publish-data/publish-data.sh $CI_PROJECT_DIR
+  artifacts:
+    paths:
+    - public
+  only:
+  - master
+  - main
+
+# sudo gitlab-ci-local && sudo chown -R claudius:claudius .

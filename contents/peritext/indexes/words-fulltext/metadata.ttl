@@ -1,0 +1,7 @@
+@prefix i: <https://kuberam.ro/ontologies/text-index#> .
+
+<https://claudius-teodorescu.gitlab.io/gretil-corpus/indexes/words-fulltext/metadata.ttl> i:metadataFor <https://solirom-citada.gitlab.io/data/peritext/indexes/headwords/index.ttl> ;
+    i:type i:WordsIndex ;
+    i:title "Words Fulltext" ;
+    i:isDefaultIndex "true" ;
+    i:format "s_prefix_regex_levenstein" .

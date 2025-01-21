@@ -1,4 +1,4 @@
-# gretil-corpus
+# gretil-corpus-data
 
 ## Workflow followed so far
 

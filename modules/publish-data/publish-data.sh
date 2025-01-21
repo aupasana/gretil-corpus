@@ -22,7 +22,7 @@ rm -rf $public_dir
 mkdir -p $public_words_fulltext_index_dir
 
 echo "extract text from the XML files"
-for file_path in $text_dir/1_sanskr/*.xml; do
+time for file_path in $text_dir/1_sanskr/*.xml; do
     base_name=$(basename "$file_path" | cut -d. -f1)
     text_file_path=$peritext_dir/$base_name.txt
 
@@ -51,6 +51,6 @@ echo "index-as-triples-to-metadata"
 time $modules_dir/index-as-triples-to-metadata/index-as-triples-to-metadata  $public_words_fulltext_index_dir/index.ttl $public_words_fulltext_index_dir/metadata.ttl $CI_PAGES_URL/peritext/indexes/$index_name/metadata.ttl
 
 echo "index-as-triples-to-compressed-index"
-$modules_dir/index-as-triples-to-compressed-index/index-as-triples-to-compressed-index -i  $public_words_fulltext_index_dir/index.ttl -a $public_indexes_dir
+time $modules_dir/index-as-triples-to-compressed-index/index-as-triples-to-compressed-index -i  $public_words_fulltext_index_dir/index.ttl -a $public_indexes_dir
 
 # time ./modules/publish-data/publish-data.sh

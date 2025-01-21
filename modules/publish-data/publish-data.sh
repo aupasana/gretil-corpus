@@ -24,7 +24,7 @@ mkdir -p $public_words_fulltext_index_dir
 echo "extract text from the XML files"
 time for file_path in $text_dir/1_sanskr/*.xml; do
     base_name=$(basename "$file_path" | cut -d. -f1)
-    text_file_path=$peritext_dir/$base_name.txt
+    text_file_path=$public_peritext_dir/$base_name.txt
 
     # extract the text
     xsltproc -o $text_file_path $modules_dir/text-to-index-as-triples/extract-text-data.xsl $file_path

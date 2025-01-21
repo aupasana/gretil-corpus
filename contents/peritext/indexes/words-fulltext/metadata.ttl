@@ -2,6 +2,6 @@
 
 <https://claudius-teodorescu.gitlab.io/gretil-corpus-data/indexes/words-fulltext/metadata.ttl> i:metadataFor <https://solirom-citada.gitlab.io/data/peritext/indexes/headwords/index.ttl> ;
     i:type i:WordsIndex ;
-    i:title "Words Fulltext" ;
+    i:title "Words fulltext" ;
     i:isDefaultIndex "true" ;
     i:format "s_prefix_regex_levenstein" .

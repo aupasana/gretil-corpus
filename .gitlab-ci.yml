@@ -6,11 +6,9 @@ stages:
 - deploy
 
 pages:
-  image: ubuntu:latest
+  image: leplusorg/xml
   stage: deploy
   script:
-  - apt-get update && apt-get -y install xsltproc wget
-  - mkdir -p public/indexes/text
   - ./modules/publish-data/publish-data.sh $CI_PROJECT_DIR
   artifacts:
     paths:

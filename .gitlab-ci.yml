@@ -6,7 +6,7 @@ stages:
 - deploy
 
 pages:
-  image: leplusorg/xml
+  image: ubuntu:latest #leplusorg/xml
   stage: deploy
   script:
   - ./modules/publish-data/publish-data.sh $CI_PROJECT_DIR

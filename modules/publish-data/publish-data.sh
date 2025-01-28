@@ -4,6 +4,7 @@ if [ -z ${CI_PAGES_URL+x} ]; then CI_PAGES_URL="https://claudius-teodorescu.gitl
 if [ -z ${CI_PROJECT_DIR+x} ]; then CI_PROJECT_DIR=$(pwd); else echo "CI_PROJECT_DIR is set to '$CI_PROJECT_DIR'"; fi
 
 index_name="words-fulltext"
+
 contents_dir=$CI_PROJECT_DIR/contents
 text_dir=$contents_dir/text
 peritext_dir=$contents_dir/peritext
@@ -35,14 +36,14 @@ for file_path in $text_dir/1_sanskr/*.xml; do
     # remove the empty lines from text
     sed -i '/^[[:space:]]*$/d' $text_file_path
 
-    # copy the file to public/text
+    # copy the XML file to public/text
     cp $file_path $public_text_dir/
 
     # transliterate the contents to SLP1 format
     # $modules_dir/transliterate-to-slp1/transliterate-to-slp1 -i $text_file_path -o $text_file_path
 done
 
-ls -l $public_indexes_temp_dir/
+ls -l $CI_PROJECT_DIR
 
 echo "generate the triples"
 $modules_dir/text-to-index-as-triples/text-to-index-as-triples $public_indexes_temp_dir/ "*.*" $public_words_fulltext_index_dir/ "https://claudius-teodorescu.gitlab.io/gretil-corpus-data/indexes/$index_name/" "https://claudius-teodorescu.gitlab.io/gretil-corpus-data/text/" false

@@ -24,8 +24,10 @@ mkdir -p {$public_text_dir,$public_indexes_temp_dir,$public_words_fulltext_index
 
 echo "extract text from the XML files"
 for file_path in $text_dir/1_sanskr/*.xml; do
-    base_name=$(basename "$file_path" | cut -d. -f1)
-    text_file_path=$public_indexes_temp_dir/$base_name.xml
+    file_name=$(basename "$file_path")
+    # Keep the same name for the file, in order to have a proper
+    # locator in the index.
+    text_file_path=$public_indexes_temp_dir/$file_name
 
     # extract the text
     xsltproc -o $text_file_path $modules_dir/text-to-index-as-triples/extract-text-data.xsl $file_path

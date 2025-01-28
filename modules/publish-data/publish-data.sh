@@ -40,7 +40,7 @@ for file_path in $text_dir/1_sanskr/*.xml; do
     # $modules_dir/transliterate-to-slp1/transliterate-to-slp1 -i $text_file_path -o $text_file_path
 done
 
-ls -l $modules_dir/text-to-index-as-triples/text-to-index-as-triples
+ls -l $public_indexes_temp_dir/
 
 echo "generate the triples"
 $modules_dir/text-to-index-as-triples/text-to-index-as-triples $public_indexes_temp_dir/ "*.xml" $public_words_fulltext_index_dir/ "https://claudius-teodorescu.gitlab.io/gretil-corpus-data/indexes/$index_name/" "https://claudius-teodorescu.gitlab.io/gretil-corpus-data/text/" false

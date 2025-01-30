@@ -12,15 +12,17 @@ extract_text:
   stage: prebuild
   script:
   - ./modules/publish-data/extract-text.sh $CI_PROJECT_DIR
+  - cp -r ./modules ./public/
   artifacts:
     paths:
     - public
 
-generate-indexes:
-  image: busybox:latest
+generate_indexes:
+  image: ubuntu:latest
   stage: build
   script:
-  - ./modules/publish-data/publish-data.sh $CI_PROJECT_DIR
+  - ./public/modules/publish-data/publish-data.sh $CI_PROJECT_DIR
+  - rm -rf ./public/modules/
   artifacts:
     paths:
     - public

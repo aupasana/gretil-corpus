@@ -1,5 +1,3 @@
-#!/bin/bash
-
 if [ -z ${CI_PAGES_URL+x} ]; then CI_PAGES_URL="https://claudius-teodorescu.gitlab.io/gretil-corpus-data/text/"; else echo "CI_PAGES_URL is set to '$CI_PAGES_URL'"; fi
 if [ -z ${CI_PROJECT_DIR+x} ]; then CI_PROJECT_DIR=$(pwd); else echo "CI_PROJECT_DIR is set to '$CI_PROJECT_DIR'"; fi
 

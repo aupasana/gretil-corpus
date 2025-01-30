@@ -3,13 +3,33 @@ variables:
   GIT_DEPTH: 1
 
 stages:
+- prebuild
+- build
 - deploy
 
-pages:
-  image: ubuntu:latest #leplusorg/xml
-  stage: deploy
+extract_text:
+  image: leplusorg/xml
+  stage: prebuild
+  script:
+  - ./modules/publish-data/extract-text.sh $CI_PROJECT_DIR
+  artifacts:
+    paths:
+    - public
+
+generate-indexes:
+  image: busybox:latest
+  stage: build
   script:
   - ./modules/publish-data/publish-data.sh $CI_PROJECT_DIR
+  artifacts:
+    paths:
+    - public
+
+pages:
+  image: alpine:latest
+  stage: deploy
+  script:
+  - echo "deploy pages"
   artifacts:
     paths:
     - public

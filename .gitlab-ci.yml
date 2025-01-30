@@ -18,7 +18,7 @@ extract_text:
     - public
 
 generate_indexes:
-  image: ubuntu:latest
+  image: busybox:latest
   stage: build
   script:
   - ./public/modules/publish-data/publish-data.sh $CI_PROJECT_DIR

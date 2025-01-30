@@ -21,14 +21,14 @@ generate_indexes:
   image: busybox:latest
   stage: build
   script:
-  - ./public/modules/publish-data/publish-data.sh $CI_PROJECT_DIR
+  - ./public/modules/publish-data/generate-indexes.sh $CI_PROJECT_DIR
   - rm -rf ./public/modules/
   artifacts:
     paths:
     - public
 
 pages:
-  image: alpine:latest
+  image: busybox:latest
   stage: deploy
   script:
   - echo "deploy pages"

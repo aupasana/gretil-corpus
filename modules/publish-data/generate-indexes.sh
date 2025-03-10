@@ -30,9 +30,9 @@ echo "copy the index metadata file"
 cp $words_fulltext_index_dir/metadata.ttl $public_words_fulltext_index_dir/
 
 echo "run index-as-triples-to-metadata"
-$modules_dir/index-as-triples-to-metadata/index-as-triples-to-metadata  $public_words_fulltext_index_dir/index.ttl $public_words_fulltext_index_dir/metadata.ttl $CI_PAGES_URL/peritext/indexes/$index_name/metadata.ttl
+/index-as-triples-to-metadata  $public_words_fulltext_index_dir/index.ttl $public_words_fulltext_index_dir/metadata.ttl $CI_PAGES_URL/peritext/indexes/$index_name/metadata.ttl
 
 echo "run index-as-triples-to-compressed-index"
-$modules_dir/index-as-triples-to-compressed-index/index-as-triples-to-compressed-index -i  $public_words_fulltext_index_dir/index.ttl -a $public_indexes_dir
+/index-as-triples-to-compressed-index -i  $public_words_fulltext_index_dir/index.ttl -a $public_indexes_dir
 
 # time ./modules/publish-data/publish-data.sh

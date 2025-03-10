@@ -8,7 +8,7 @@ stages:
 - deploy
 
 extract_text:
-  image: leplusorg/xml
+  image: registry.gitlab.com/claudius-teodorescu/static-publishing-backend/static-publishing-backend:latest
   stage: prebuild
   script:
   - ./modules/publish-data/extract-text.sh $CI_PROJECT_DIR
@@ -18,7 +18,8 @@ extract_text:
     - public
 
 generate_indexes:
-  image: busybox:latest
+  image: registry.gitlab.com/claudius-teodorescu/static-publishing-backend/static-publishing-backend:latest
+  #busybox:latest
   stage: build
   script:
   - ./public/modules/publish-data/generate-indexes.sh $CI_PROJECT_DIR
@@ -27,16 +28,16 @@ generate_indexes:
     paths:
     - public
 
-pages:
-  image: busybox:latest
-  stage: deploy
-  script:
-  - echo "deploy pages"
-  artifacts:
-    paths:
-    - public
-  only:
-  - master
-  - main
+#pages:
+#  image: busybox:latest
+#  stage: deploy
+#  script:
+#  - echo "deploy pages"
+#  artifacts:
+#    paths:
+#    - public
+#  only:
+#  - master
+#  - main
 
-# sudo gitlab-ci-local && sudo chown -R claudius:claudius .
+# sudo chown -R claudius:claudius . && sudo gitlab-ci-local && sudo chown -R claudius:claudius .

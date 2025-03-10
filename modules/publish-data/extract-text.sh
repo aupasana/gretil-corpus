@@ -19,6 +19,12 @@ public_words_fulltext_index_dir=$public_indexes_dir/$index_name
 
 # delete and recreate the dirs
 rm -rf $public_dir
+mkdir $public_dir
+mkdir $public_text_dir
+mkdir $public_peritext_dir
+mkdir $public_indexes_dir
+mkdir $public_indexes_temp_dir
+mkdir $public_words_fulltext_index_dir
 mkdir -p {$public_text_dir,$public_indexes_temp_dir,$public_words_fulltext_index_dir}
 
 echo "extract text from the XML files"
@@ -29,7 +35,7 @@ for file_path in $text_dir/1_sanskr/*.xml; do
     text_file_path=$public_indexes_temp_dir/$file_name
 
     # extract the text
-    xsltproc -o $text_file_path $modules_dir/text-to-index-as-triples/extract-text-data.xsl $file_path
+    /xsltproc -o $text_file_path $modules_dir/text-to-index-as-triples/extract-text-data.xsl $file_path
 
     # remove the empty lines from text
     sed -i '/^[[:space:]]*$/d' $text_file_path

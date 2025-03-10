@@ -3,41 +3,29 @@ variables:
   GIT_DEPTH: 1
 
 stages:
-- prebuild
 - build
 - deploy
 
-extract_text:
+extract_text_and_generate_indexes:
   image: registry.gitlab.com/claudius-teodorescu/static-publishing-backend/static-publishing-backend:latest
-  stage: prebuild
-  script:
-  - ./modules/publish-data/extract-text.sh $CI_PROJECT_DIR
-  - cp -r ./modules ./public/
-  artifacts:
-    paths:
-    - public
-
-generate_indexes:
-  image: registry.gitlab.com/claudius-teodorescu/static-publishing-backend/static-publishing-backend:latest
-  #busybox:latest
   stage: build
   script:
-  - ./public/modules/publish-data/generate-indexes.sh $CI_PROJECT_DIR
-  - rm -rf ./public/modules/
+  - ./modules/publish-data/extract-text.sh $CI_PROJECT_DIR
+  - ./modules/publish-data/generate-indexes.sh $CI_PROJECT_DIR
   artifacts:
     paths:
     - public
 
-#pages:
-#  image: busybox:latest
-#  stage: deploy
-#  script:
-#  - echo "deploy pages"
-#  artifacts:
-#    paths:
-#    - public
-#  only:
-#  - master
-#  - main
+pages:
+  image: busybox:latest
+  stage: deploy
+  script:
+  - echo "deploy pages"
+  artifacts:
+    paths:
+    - public
+  only:
+  - master
+  - main
 
 # sudo chown -R claudius:claudius . && sudo gitlab-ci-local && sudo chown -R claudius:claudius .

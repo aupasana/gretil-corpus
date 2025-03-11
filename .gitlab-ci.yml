@@ -7,7 +7,7 @@ stages:
 - deploy
 
 extract_text_and_generate_indexes:
-  image: registry.gitlab.com/claudius-teodorescu/static-publishing-backend/static-publishing-backend:latest
+  image: registry.gitlab.rlp.net/adwmainz/nfdi4culture/cdmd/static-publishing-backend/static-publishing-backend:latest
   stage: build
   script:
   - ./modules/publish-data/extract-text.sh $CI_PROJECT_DIR

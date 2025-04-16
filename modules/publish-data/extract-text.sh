@@ -40,7 +40,8 @@ for file_path in $text_dir/1_sanskr/*.xml; do
     # remove the empty lines from text
     sed -i '/^[[:space:]]*$/d' $text_file_path
 
-    # copy the XML file to public/text
+    # convert the XML file to HTML and save it to public/text
+    # time java -jar saxon-he.jar -s:/home/claudius/workspace/repositories/git/gitlab.com/claudius.teodorescu/indology/gretil-corpus-data/contents/text/1_sanskr/ -xsl:/home/claudius/workspace/repositories/git/github.com/jhellingman/tei2html/tei2html5.xsl -o:test/
     cp $file_path $public_text_dir/
 
     # transliterate the contents to SLP1 format

@@ -10,11 +10,23 @@ extract_text_and_generate_indexes:
   image: registry.gitlab.rlp.net/adwmainz/nfdi4culture/cdmd/static-publishing-backend/static-publishing-backend:latest
   stage: build
   script:
-  - ./modules/publish-data/extract-text.sh $CI_PROJECT_DIR
-  - ./modules/publish-data/generate-indexes.sh $CI_PROJECT_DIR
+  - ./modules/publish-data/extract-text.sh
+  #- ./modules/publish-data/generate-indexes.sh
   artifacts:
     paths:
     - public
+
+xml_to_html:
+  image: ubuntu/jre:21_edge
+  stage: build
+  needs: [ "extract_text_and_generate_indexes" ]
+  script:
+  - ls -l $CI_PROJECT_DIR
+  - $CI_PROJECT_DIR/modules/publish-data/xml_to_html.sh
+  artifacts:
+    paths:
+    - public
+    - $CI_PROJECT_DIR
 
 pages:
   image: busybox:latest

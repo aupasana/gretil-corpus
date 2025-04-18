@@ -27,9 +27,13 @@ mkdir $public_indexes_temp_dir
 mkdir $public_words_fulltext_index_dir
 mkdir -p {$public_text_dir,$public_indexes_temp_dir,$public_words_fulltext_index_dir}
 
+echo "copy to the public dir the modules needed for the next job"
+cp $/modules_dir
+exit 0;
 echo "extract text from the XML files"
 for file_path in $text_dir/1_sanskr/*.xml; do
     file_name=$(basename "$file_path")
+
     # Keep the same name for the file, in order to have a proper
     # locator in the index.
     text_file_path=$public_indexes_temp_dir/$file_name
@@ -39,10 +43,6 @@ for file_path in $text_dir/1_sanskr/*.xml; do
 
     # remove the empty lines from text
     sed -i '/^[[:space:]]*$/d' $text_file_path
-
-    # convert the XML file to HTML and save it to public/text
-    # time java -jar saxon-he.jar -s:/home/claudius/workspace/repositories/git/gitlab.com/claudius.teodorescu/indology/gretil-corpus-data/contents/text/1_sanskr/ -xsl:/home/claudius/workspace/repositories/git/github.com/jhellingman/tei2html/tei2html5.xsl -o:test/
-    cp $file_path $public_text_dir/
 
     # transliterate the contents to SLP1 format
     # $modules_dir/transliterate-to-slp1/transliterate-to-slp1 -i $text_file_path -o $text_file_path

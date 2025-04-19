@@ -17,7 +17,7 @@ extract_text_and_generate_indexes:
     - public
 
 xml_to_html:
-  image: ubuntu/jre:21_edge
+  image: harisekhon/ubuntu-java
   stage: build
   needs: [ "extract_text_and_generate_indexes" ]
   script:

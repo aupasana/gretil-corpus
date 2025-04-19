@@ -28,8 +28,9 @@ mkdir $public_words_fulltext_index_dir
 mkdir -p {$public_text_dir,$public_indexes_temp_dir,$public_words_fulltext_index_dir}
 
 echo "copy to the public dir the modules needed for the next job"
-cp $/modules_dir
+
 exit 0;
+
 echo "extract text from the XML files"
 for file_path in $text_dir/1_sanskr/*.xml; do
     file_name=$(basename "$file_path")

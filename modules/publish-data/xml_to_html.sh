@@ -5,11 +5,13 @@ public_dir=$CI_PROJECT_DIR/public
 public_text_dir=$public_dir/text
 
 echo "convert the files from XML format to HTMl format"
-time for file_path in $text_dir/1_sanskr/*.xml; do
+
+time java -jar $modules_dir/saxon/saxon-he.jar -s:"$text_dir/1_sanskr" -xsl:"$modules_dir/tei2html5/tei2html5.xsl" -o:"$public_text_dir/"
+
+for file_path in $public_text_dir/*.xml; do
     file_name=$(basename "$file_path")
     file_base_name=`echo "$file_name" | cut -d'.' -f1`
+    parent_dir_path=$(dirname $file_path)
 
-    # convert the XML file to HTML and save it to public/text
-    java -jar $modules_dir/saxon/saxon-he.jar -s:"$file_path" -xsl:"$modules_dir/tei2html5/tei2html5.xsl" -o:"$public_text_dir/$file_base_name.html"
-    cp $file_path $public_text_dir/
+    mv $file_path $parent_dir_path/$file_base_name.html
 done

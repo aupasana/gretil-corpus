@@ -30,7 +30,6 @@ echo "copy the index metadata file"
 cp $words_fulltext_index_dir/metadata.ttl $public_words_fulltext_index_dir/
 
 echo "run index-as-triples-to-metadata"
-ls -l $public_words_fulltext_index_dir/metadata.ttl
 /static-publishing-backend index-as-triples-to-metadata $public_words_fulltext_index_dir/index.ttl $public_words_fulltext_index_dir/metadata.ttl $CI_PAGES_URL/peritext/indexes/$index_name/metadata.ttl
 
 echo "run index-as-triples-to-compressed-index"
